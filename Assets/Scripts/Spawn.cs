@@ -4,12 +4,10 @@ using UnityEngine;
 
 public class Spawn : MonoBehaviour
 {
-    private SpriteRenderer sprite;
-    
     // Start is called before the first frame update
     void Start()
     {
-        sprite = GetComponent<SpriteRenderer>();
+    
     }
 
     // Update is called once per frame
@@ -19,9 +17,11 @@ public class Spawn : MonoBehaviour
     }
 
     public void spawn(GameObject go) {
-        float width = sprite.bounds.size.x;
-        float x = Random.Range(-width/2, width/2);
-        Vector3 position = new Vector3(transform.position.x+x, transform.position.y, 0);
+        float r = transform.position.x;
+        float x = Random.Range(-r, r);
+        float sign = Random.Range(0, 2);
+        float y = ((sign == 0)? 1:-1) * Mathf.Sqrt(r*r - x*x);
+        Vector3 position = new Vector3(x, y, 0);
         Instantiate(go, position, Quaternion.identity);
     }
 }

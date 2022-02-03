@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text scoreText;
     private int score = 0;
     private static GameManager instance;
-    private GameObject[] spawns;
+    public GameObject spawn;
     public GameObject[] enemies;
 
     void Awake() {
@@ -20,7 +20,6 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
-        spawns = GameObject.FindGameObjectsWithTag("Spawn");
         // enemies = GameObject.FindGameObjectsWithTag("Enemy");
     }
 
@@ -32,8 +31,7 @@ public class GameManager : MonoBehaviour
     }
 
     void randomSpawn(GameObject enemy) {
-        int idx = Random.Range(0, spawns.Length);
-        spawns[idx].GetComponent<Spawn> ().spawn(enemy);
+        spawn.GetComponent<Spawn> ().spawn(enemy);
     }
 
     public void addScore(int points) {

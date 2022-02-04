@@ -59,7 +59,7 @@ public class Player : MonoBehaviour
             
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector2 direction = mousePosition - (Vector2)transform.position;
-            transform.right = direction;
+            transform.up = direction;
         }
     }
 

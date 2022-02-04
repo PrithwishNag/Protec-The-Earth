@@ -9,7 +9,6 @@ public class Player : MonoBehaviour
     public int maxLife = 3;
     public PlayerLife playerLifeUI;
     public Transform bound;
-    public ParticleSystem ps;
 
     private Rigidbody2D rb;
     private bool inputEnabled;
@@ -19,7 +18,6 @@ public class Player : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        ps.Stop();
         rb = GetComponent<Rigidbody2D> ();
         boundaryRadiusSq = bound.position.x * bound.position.x +
         bound.position.y * bound.position.y;
@@ -54,8 +52,6 @@ public class Player : MonoBehaviour
 
     void movement() {
         if(inputEnabled) {
-            smoke();
-
             var moveH = Input.GetAxis("Horizontal");
             var moveV = Input.GetAxis("Vertical");
             transform.position += new Vector3(moveH, moveV, 0) * Time.deltaTime * movementSpeed;
@@ -63,16 +59,6 @@ public class Player : MonoBehaviour
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector2 direction = mousePosition - (Vector2)transform.position;
             transform.up = direction;
-        }
-    }
-
-    void smoke() {
-        if(Input.GetButtonDown("Horizontal") || Input.GetButtonDown("Vertical")) {
-            ps.Play();
-        }
-
-        if(Input.GetButtonUp("Horizontal") || Input.GetButtonUp("Vertical")) {
-            ps.Stop();
         }
     }
 

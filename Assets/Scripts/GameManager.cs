@@ -59,11 +59,19 @@ public class GameManager : MonoBehaviour
         gameOverUI.SetActive(true);
     }
 
-    public void restart() {
+    public void Retry() {
         Invoke("loadGame", 0.5f);
     }
 
     void loadGame() {
         SceneManager.LoadScene("Game");
+    }
+
+    public void MainMenu() {
+        Invoke("loadMainMenu", 0.5f);
+    }
+
+    void loadMainMenu() {
+        SceneManager.LoadScene("MainMenu");
     }
 }

@@ -16,9 +16,11 @@ public class TracePlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += new Vector3(player.transform.position.x - transform.position.x,
-        player.transform.position.y - transform.position.y, 0) 
-        * Time.deltaTime
-        * speed;
+        if(player != null) {
+            transform.position += new Vector3(player.transform.position.x - transform.position.x,
+            player.transform.position.y - transform.position.y, 0) 
+            * Time.deltaTime
+            * speed;
+        }
     }
 }

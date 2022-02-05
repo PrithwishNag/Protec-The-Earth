@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -10,6 +11,8 @@ public class GameManager : MonoBehaviour
     private static GameManager instance;
     public GameObject spawn;
     public GameObject[] enemies;
+    private bool isGameOver = false;
+    public GameObject gameOverUI; 
 
     void Awake() {
         if(instance == null) {
@@ -41,5 +44,26 @@ public class GameManager : MonoBehaviour
 
     public void setScore() {
         scoreText.text = score.ToString();
+    }
+
+    public void gameOver() {
+        if(!isGameOver)  {
+            isGameOver = true;
+            Invoke("displayGameOverScreen", 1f);
+        }
+    }
+
+    void displayGameOverScreen() {
+        TMP_Text scoreTMP = gameOverUI.transform.GetChild(2).gameObject.GetComponent<TMP_Text> ();
+        scoreTMP.text = score.ToString();
+        gameOverUI.SetActive(true);
+    }
+
+    public void restart() {
+        Invoke("loadGame", 0.5f);
+    }
+
+    void loadGame() {
+        SceneManager.LoadScene("Game");
     }
 }

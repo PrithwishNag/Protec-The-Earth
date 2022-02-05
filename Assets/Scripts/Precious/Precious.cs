@@ -9,9 +9,12 @@ public class Precious : MonoBehaviour
     public float rotationSpeed;
     public PreciousBar bar;
 
+    private GameManager gm;
+
     // Start is called before the first frame update
     void Start()
     {
+        gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager> ();
         bar.setMaxHealth(maxHealth);
         bar.setHealth(health);
     }
@@ -33,6 +36,7 @@ public class Precious : MonoBehaviour
     }
 
     void die() {
+        gm.gameOver();
         Destroy(this.gameObject);
     }
 }

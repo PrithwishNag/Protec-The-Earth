@@ -14,11 +14,14 @@ public class Player : MonoBehaviour
     private bool inputEnabled;
     private float boundaryRadiusSq;
     private float nextEnableTime = 0;
+    private GameManager gm;
 
     // Start is called before the first frame update
     void Start()
     {
+        gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager> ();
         rb = GetComponent<Rigidbody2D> ();
+        rb.isKinematic = true;
         boundaryRadiusSq = bound.position.x * bound.position.x +
         bound.position.y * bound.position.y;
     }
@@ -71,6 +74,7 @@ public class Player : MonoBehaviour
     }
 
     void die() {
+        gm.gameOver();
         Destroy(this.gameObject);
     }
 }

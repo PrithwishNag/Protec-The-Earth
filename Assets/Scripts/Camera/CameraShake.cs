@@ -8,7 +8,7 @@ public class CameraShake : MonoBehaviour
 
     public IEnumerator Shake(float duration, float magnitude) {
         
-        Vector3 orgPosition = cam.transform.localPosition;
+        Vector3 orgPosition = cam.transform.position;
         float elapsed = 0;
         bool turn = false;
 
@@ -27,7 +27,7 @@ public class CameraShake : MonoBehaviour
             }
             
 
-            cam.transform.localPosition = new Vector3(x, orgPosition.y, orgPosition.z);
+            cam.transform.position = new Vector3(orgPosition.x + x, orgPosition.y, orgPosition.z);
 
             elapsed += Time.deltaTime;
 

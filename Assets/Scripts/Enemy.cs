@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Enemy : MonoBehaviour
 {
@@ -8,7 +9,10 @@ public class Enemy : MonoBehaviour
     public float maxHealth = 100;
     public float damage = 10;
     public int points = 10;
+    public UnityEvent onDeath;
+
     private GameManager gm;
+    private bool isDead = false;
 
     // Start is called before the first frame update
     void Start()
@@ -26,29 +30,44 @@ public class Enemy : MonoBehaviour
         if(damage < this.health) {
             this.health -= damage;
         } else {
-            addScore();
-            die();
+            death();
         }
     }
 
     private void OnCollisionEnter2D(Collision2D other) {
-        GameObject go = other.gameObject;
+        crash(other.gameObject);
+    }
+
+    // crashing into player / precious
+    void crash(GameObject go) {
         if(go.CompareTag("Player")) {
-            go.GetComponent<Player> ().hit();
-            die();
+            if(!isDead) {
+                isDead = true;
+                go.GetComponent<Player> ().hit();
+                die();
+            }
         }
 
         if(go.CompareTag("Precious")) {
-            go.GetComponent<Precious> ().takeDamage(damage);
+            if(!isDead) {
+                isDead = true;
+                go.GetComponent<Precious> ().takeDamage(damage);
+                die();
+            }
+        }
+    }
+
+    // die because of player
+    void death() {
+        if(!isDead) {
+            isDead = true;
+            gm.addScore(points);
             die();
         }
     }
 
     void die() {
-        Destroy(this.gameObject);
-    }
-
-    void addScore() {
-        gm.addScore(points);
+        onDeath.Invoke();
+        Destroy(this.gameObject, 1);
     }
 }

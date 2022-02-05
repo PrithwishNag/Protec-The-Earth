@@ -6,6 +6,7 @@ public class Precious : MonoBehaviour
 {
     public float health = 100;
     public float maxHealth = 100;
+    public float rotationSpeed;
     public PreciousBar bar;
 
     // Start is called before the first frame update
@@ -18,7 +19,7 @@ public class Precious : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
     }
 
     public void takeDamage(float damage) {

@@ -8,6 +8,7 @@ TagManager:
   - Precious
   - GameManager
   - Spawn
+  - CameraShakeManager
   layers:
   - Default
   - TransparentFX

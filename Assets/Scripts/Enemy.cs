@@ -68,6 +68,6 @@ public class Enemy : MonoBehaviour
 
     void die() {
         onDeath.Invoke();
-        Destroy(this.gameObject, 1);
+        Destroy(this.gameObject);
     }
 }

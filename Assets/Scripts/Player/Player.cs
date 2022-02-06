@@ -11,7 +11,6 @@ public class Player : MonoBehaviour
     public Transform bound;
 
     private Rigidbody2D rb;
-    private bool inputEnabled;
     private float boundaryRadiusSq;
     private float nextEnableTime = 0;
     private GameManager gm;
@@ -33,6 +32,7 @@ public class Player : MonoBehaviour
         boundary();
     }
 
+    bool inputDisabled = false;
     void boundary() {
         float x = transform.position.x;
         float y = transform.position.y;
@@ -42,11 +42,15 @@ public class Player : MonoBehaviour
 
         if(x*x + y*y > boundaryRadiusSq) {
             nextEnableTime = Time.time + inputDisableTime;
-            inputEnabled = false;
+            gm.inputEnabled = false;
+            inputDisabled = true;
         } 
 
         if(Time.time >= nextEnableTime) {
-            inputEnabled = true;
+            if(inputDisabled) {
+                gm.inputEnabled = true;
+                inputDisabled = false;
+            }
         } else {
             Vector3 direction = origin - transform.position;
             transform.position += direction * Time.deltaTime * boundRepelSpeed;
@@ -54,7 +58,7 @@ public class Player : MonoBehaviour
     }
 
     void movement() {
-        if(inputEnabled) {
+        if(gm.inputEnabled) {
             var moveH = Input.GetAxis("Horizontal");
             var moveV = Input.GetAxis("Vertical");
             transform.position += new Vector3(moveH, moveV, 0) * Time.deltaTime * movementSpeed;

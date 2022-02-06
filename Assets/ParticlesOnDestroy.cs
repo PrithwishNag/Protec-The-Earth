@@ -4,17 +4,13 @@ using UnityEngine;
 
 public class ParticlesOnDestroy : MonoBehaviour
 {
-    ParticleSystem ps;
-    SpriteRenderer sp;
+    public GameObject particles;
     CameraShake cs;
 
     // Start is called before the first frame update
     void Start()
     {
-        ps = GetComponent<ParticleSystem> ();
-        sp = GetComponent<SpriteRenderer> ();
         cs = GameObject.FindGameObjectWithTag("CameraShakeManager").GetComponent<CameraShake> ();
-        ps.Stop();
     }
 
     // Update is called once per frame
@@ -24,8 +20,8 @@ public class ParticlesOnDestroy : MonoBehaviour
     }
 
     public void enableParticleBurst() {
-        sp.enabled = false;
+        GameObject ps = Instantiate(particles, transform.position, Quaternion.identity);
         StartCoroutine(cs.Shake(0.15f, 0.1f));
-        ps.Play();
+        Destroy(ps, 2f);
     }
 }

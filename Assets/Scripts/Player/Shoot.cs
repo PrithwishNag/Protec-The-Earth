@@ -11,16 +11,23 @@ public class Shoot : MonoBehaviour
 
     private bool pressed;
     private float nextShootTime = 0f;
+    private GameManager gm;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager> ();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(gm.inputEnabled) {
+            shoot();
+        }
+    }
+
+    void shoot () {
         if(Input.GetMouseButtonDown(0)) {
             pressed = true;
         }

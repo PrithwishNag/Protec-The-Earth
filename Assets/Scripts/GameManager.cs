@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public GameObject[] enemies;
     private bool isGameOver = false;
     public GameObject gameOverUI; 
+    public bool inputEnabled = true;
 
     void Awake() {
         if(instance == null) {
@@ -23,7 +24,7 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
-        // enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
     }
 
     void Update() {
@@ -49,6 +50,7 @@ public class GameManager : MonoBehaviour
     public void gameOver() {
         if(!isGameOver)  {
             isGameOver = true;
+            inputEnabled = false;
             Invoke("displayGameOverScreen", 1f);
         }
     }

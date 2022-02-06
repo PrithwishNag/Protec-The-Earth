@@ -6634,6 +6634,7 @@ MonoBehaviour:
   spawn: {fileID: 1697633126}
   enemies:
   - {fileID: 3211106277613250290, guid: d22aa50fcdade1748aa6ee79caeff628, type: 3}
+  - {fileID: 3673314999589496005, guid: 526e866469569a145b67e2450469dfcf, type: 3}
   gameOverUI: {fileID: 740204578}
   inputEnabled: 1
 --- !u!4 &889962454

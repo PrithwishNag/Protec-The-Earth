@@ -29,13 +29,13 @@ public class GameManager : MonoBehaviour
 
     void Update() {
         if(Input.GetButtonDown("Submit")) {
-            // spawn();
-            randomSpawn(enemies[0]);
+            randomSpawn();
         }
     }
 
-    void randomSpawn(GameObject enemy) {
-        spawn.GetComponent<Spawn> ().spawn(enemy);
+    void randomSpawn() {
+        int idx = Random.Range(0, enemies.Length);
+        spawn.GetComponent<Spawn> ().spawn(enemies[idx]);
     }
 
     public void addScore(int points) {

@@ -7,16 +7,19 @@ public class ParticleMovement : MonoBehaviour
     public int type = 0;
     private Rigidbody2D rb;
     private GameObject precious;
-    public float force = 1f;
+    public float minimumSpeed = 10f;
+    public float maximumSpeed = 15f;
     public float rotationSpeed = 1f;
+    private float speed = 0;
 
     private void Start() {
         rb = GetComponent<Rigidbody2D> ();
         precious = GameObject.FindGameObjectWithTag("Precious");
+        speed = 0.01f * Random.Range(minimumSpeed, maximumSpeed);
         if(type == 0) {
             Focused();
         } else {
-            Random();
+            _Random();
         }
     }
 
@@ -26,10 +29,10 @@ public class ParticleMovement : MonoBehaviour
 
     void Focused() {
         Vector3 direction = precious.transform.position - transform.position;
-        rb.AddForce(direction * force, ForceMode2D.Impulse);
+        rb.AddForce(direction * speed, ForceMode2D.Impulse);
     }
 
-    void Random() {
+    void _Random() {
         
     }
 }

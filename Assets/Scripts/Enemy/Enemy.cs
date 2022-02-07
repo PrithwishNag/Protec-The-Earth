@@ -9,6 +9,7 @@ public class Enemy : MonoBehaviour
     public float maxHealth = 100;
     public float damage = 10;
     public int points = 10;
+    public bool isCrashable = true;
     public UnityEvent onDeath;
 
     private GameManager gm;
@@ -35,7 +36,11 @@ public class Enemy : MonoBehaviour
     }
 
     private void OnCollisionEnter2D(Collision2D other) {
-        crash(other.gameObject);
+        if(isCrashable) crash(other.gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other) {
+        if(isCrashable) crash(other.gameObject);
     }
 
     // crashing into player / precious

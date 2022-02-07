@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour
     public float range;
     public float damage;
     private Vector3 initPos;
-    private bool penetrable = true;
+    private bool penetrable = false;
 
     // Start is called before the first frame update
     void Start()
@@ -29,7 +29,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other) {
         if(other.gameObject.CompareTag("Enemy")) {
             other.gameObject.GetComponent<Enemy> ().takeDamage(damage);
-            if(penetrable) 
+            if(!penetrable) 
                 Destroy(this.gameObject);
         }
     }

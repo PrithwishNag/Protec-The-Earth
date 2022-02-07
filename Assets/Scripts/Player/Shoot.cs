@@ -35,7 +35,7 @@ public class Shoot : MonoBehaviour
         if(pressed) {
             if(Time.time >= nextShootTime) {
                 GameObject spawnedBullet = Instantiate(bullet, shootpoint.position, transform.rotation);
-                Vector3 direction = shootpoint.position - transform.position;
+                Vector3 direction = Vector3.Normalize(shootpoint.position - transform.position);
                 spawnedBullet.GetComponent<Rigidbody2D> ().AddForce(direction * speed, ForceMode2D.Impulse);
                 nextShootTime = Time.time + 1/shootRate;
             }

@@ -15,9 +15,9 @@ GameObject:
   - component: {fileID: 3673314999589496001}
   - component: {fileID: 3673314999589496000}
   - component: {fileID: 3673314999589496015}
-  - component: {fileID: 3673314999589496014}
-  - component: {fileID: 3673314999589496011}
   - component: {fileID: 3673314999589496010}
+  - component: {fileID: 3673314999589496011}
+  - component: {fileID: -8746485217345407215}
   m_Layer: 0
   m_Name: BigStone
   m_TagString: Enemy
@@ -33,8 +33,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3673314999589496005}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.71, y: 1.16, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -7.25, y: 1.314, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 30759ef23c8d0ef4fa50074dab0af9ca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5af991edb79bf574aba633395fd51a57, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -124,9 +124,9 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.01897955, y: 0.009489775}
+  m_Offset: {x: -0.0072336197, y: 0.009489775}
   serializedVersion: 2
-  m_Radius: 0.37663293
+  m_Radius: 0.49174166
 --- !u!198 &3673314999589496001
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -210,7 +210,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 1.5
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -760,7 +760,7 @@ ParticleSystem:
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 1
     donutRadius: 0.2
-    m_Position: {x: -0.043868605, y: -0.023332767, z: 0.0000000018332504}
+    m_Position: {x: -0.024567485, y: 0.024920136, z: 0.0000000027842404}
     m_Rotation: {x: 270, y: 180, z: 0}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
@@ -841,7 +841,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.34811935
+      value: 0.4494502
       mode: 0
       spread: 0
       speed:
@@ -960,7 +960,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 50
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1013,7 +1013,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 30
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -4918,18 +4918,6 @@ MonoBehaviour:
   onDeath:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3673314999589496011}
-        m_TargetAssemblyTypeName: ParticlesOnDestroy, Assembly-CSharp
-        m_MethodName: enableParticleBurst
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 3673314999589496010}
         m_TargetAssemblyTypeName: BigStone, Assembly-CSharp
         m_MethodName: spawnParticles
@@ -4942,35 +4930,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &3673314999589496014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3673314999589496005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 158a175b10a61d5408ebbb65882ed989, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  type: 0
-  minimumSpeed: 7.5
-  maximumSpeed: 10
-  rotationSpeed: 1
---- !u!114 &3673314999589496011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3673314999589496005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d0e5c1cbcd31674785f91a93d95a6bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  particles: {fileID: 3734883750162007236, guid: 4ba815fb889fc5441b51e6996cae212b, type: 3}
+      - m_Target: {fileID: 3673314999589496011}
+        m_TargetAssemblyTypeName: ParticlesOnDestroy, Assembly-CSharp
+        m_MethodName: enableParticleBurst
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3673314999589496010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4986,3 +4957,33 @@ MonoBehaviour:
   particles: {fileID: 3211106277613250290, guid: d22aa50fcdade1748aa6ee79caeff628, type: 3}
   minimumSpawned: 1
   maximumSpawned: 3
+--- !u!114 &3673314999589496011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3673314999589496005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0e5c1cbcd31674785f91a93d95a6bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particles: {fileID: 3734883750162007236, guid: 4ba815fb889fc5441b51e6996cae212b, type: 3}
+  cameraShakeDuration: 0.15
+  cameraShakeMagnitude: 0.4
+--- !u!114 &-8746485217345407215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3673314999589496005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a322643da89373741b7286efadf69214, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minimumSpeed: 0.5
+  maximumSpeed: 1.5
+  rotationSpeed: 1

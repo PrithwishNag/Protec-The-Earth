@@ -15,7 +15,6 @@ public class BigStone : MonoBehaviour
             float x = transform.position.x + Random.Range(-bound, bound);
             float y = transform.position.y + Random.Range(-bound, bound);
             GameObject spawned = Instantiate(particles, new Vector3(x, y, transform.position.z), Quaternion.identity);
-            spawned.GetComponent<ParticleMovement> ().type = 0;
         }
     }
 }

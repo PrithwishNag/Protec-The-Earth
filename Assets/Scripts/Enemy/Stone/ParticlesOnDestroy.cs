@@ -5,6 +5,8 @@ using UnityEngine;
 public class ParticlesOnDestroy : MonoBehaviour
 {
     public GameObject particles;
+    public float cameraShakeDuration = 0.15f;
+    public float cameraShakeMagnitude = 0.1f;
     CameraShake cs;
 
     // Start is called before the first frame update
@@ -21,7 +23,7 @@ public class ParticlesOnDestroy : MonoBehaviour
 
     public void enableParticleBurst() {
         GameObject ps = Instantiate(particles, transform.position, Quaternion.identity);
-        StartCoroutine(cs.Shake(0.15f, 0.1f));
+        StartCoroutine(cs.Shake(cameraShakeDuration, cameraShakeMagnitude));
         Destroy(ps, 2f);
     }
 }

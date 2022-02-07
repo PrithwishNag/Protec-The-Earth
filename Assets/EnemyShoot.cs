@@ -15,7 +15,7 @@ public class EnemyShoot : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        orgPos = transform.position; 
+
     }
 
     // Update is called once per frame
@@ -33,6 +33,8 @@ public class EnemyShoot : MonoBehaviour
                 * 1 
                 * Time.deltaTime;
             }
+        } else {
+            orgPos = transform.position;
         }
     }
 }

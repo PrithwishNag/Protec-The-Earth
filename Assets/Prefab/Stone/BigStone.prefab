@@ -4916,6 +4916,8 @@ MonoBehaviour:
   damage: 30
   points: 50
   isCrashable: 1
+  selfDamaging: 0
+  selfDamage: 10
   onDeath:
     m_PersistentCalls:
       m_Calls:
@@ -4971,8 +4973,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   particles: {fileID: 3734883750162007236, guid: 4ba815fb889fc5441b51e6996cae212b, type: 3}
-  cameraShakeDuration: 0.15
-  cameraShakeMagnitude: 0.4
+  cameraShakeDuration: 0.3
+  cameraShakeMagnitude: 0.5
 --- !u!114 &-8746485217345407215
 MonoBehaviour:
   m_ObjectHideFlags: 0

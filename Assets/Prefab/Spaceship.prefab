@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 805946800632285193}
   - component: {fileID: 805946800632285196}
   - component: {fileID: 805946800632285190}
+  - component: {fileID: -1245556250582046283}
   - component: {fileID: 805946800632285197}
   - component: {fileID: 805946800632285199}
   - component: {fileID: 1681761169731242179}
@@ -124,7 +125,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.09071547}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -135,7 +136,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 0.6873212}
   m_EdgeRadius: 0
 --- !u!198 &805946800632285196
 ParticleSystem:
@@ -153,7 +154,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   looping: 1
   prewarm: 0
-  playOnAwake: 0
+  playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
   useRigidbodyForVelocity: 1
@@ -970,7 +971,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 100
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1023,7 +1024,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 100
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -4855,14 +4856,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6bce753ef2e88844a3e49754c531327, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 1000
+  health: 1500
   maxHealth: 100
   damage: 10
-  points: 10
+  points: 250
   isCrashable: 0
+  selfDamaging: 0
+  selfDamage: 10
   onDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -1245556250582046283}
+        m_TargetAssemblyTypeName: ParticlesOnDestroy, Assembly-CSharp
+        m_MethodName: enableParticleBurst
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &-1245556250582046283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805946800632285191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0e5c1cbcd31674785f91a93d95a6bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particles: {fileID: 7410679215681704819, guid: 9ca0f996694bb5e48bd74304e259a087, type: 3}
+  cameraShakeDuration: 0.3
+  cameraShakeMagnitude: 0.5
 --- !u!199 &805946800632285197
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -4941,7 +4971,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1545a94b50c6efc459749e83ce44d0e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shootable: {fileID: 3211106277613250290, guid: c53551ccf2ca44e4fb0a991a814fb6e1, type: 3}
+  shootable: {fileID: 3211106277613250290, guid: 6f54fd30af4d96b45bfb516515f52ec9, type: 3}
   shootpoint: {fileID: 805946801147135793}
   attackRate: 0.25
   shoot: 0
@@ -4957,8 +4987,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65e8e6cbbbcda8c48a62ea1ce73fad75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  distance: 5
-  speed: 1
+  minimumDistance: 5
+  maximumDistance: 8
+  speed: 0.3
 --- !u!1 &805946801147135758
 GameObject:
   m_ObjectHideFlags: 0
@@ -4983,7 +5014,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805946801147135758}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.27, z: 0}
+  m_LocalPosition: {x: 0, y: -0.494, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 805946800632285194}

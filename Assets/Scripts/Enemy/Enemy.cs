@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
     public float damage = 10;
     public int points = 10;
     public bool isCrashable = true;
+    public bool selfDamaging = false;
+    public float selfDamage = 10;
     public UnityEvent onDeath;
 
     private GameManager gm;
@@ -58,6 +60,16 @@ public class Enemy : MonoBehaviour
                 isDead = true;
                 go.GetComponent<Precious> ().takeDamage(damage);
                 die();
+            }
+        }
+
+        if(selfDamaging) {
+            if(go.CompareTag("Enemy")) {
+                if(!isDead) {
+                    isDead = true;
+                    go.GetComponent<Enemy> ().takeDamage(selfDamage);
+                    die();
+                }
             }
         }
     }

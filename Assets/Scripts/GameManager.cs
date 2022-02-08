@@ -35,7 +35,8 @@ public class GameManager : MonoBehaviour
 
     void randomSpawn() {
         int idx = Random.Range(0, enemies.Length);
-        spawn.GetComponent<Spawn> ().spawn(enemies[idx]);
+        // spawn.GetComponent<Spawn> ().spawn(enemies[idx]);
+        spawn.GetComponent<Spawn> ().spawn(enemies[2]);
     }
 
     public void addScore(int points) {

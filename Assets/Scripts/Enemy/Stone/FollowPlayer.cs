@@ -6,25 +6,28 @@ public class FollowPlayer : MonoBehaviour
 {
     public float minimumSpeed = 1;
     public float maximumSpeed = 5;
+    public bool followRotation = false;
     public float rotationSpeed = 1f;
+
     Rigidbody2D rb;
     float speed;
+    GameObject player;
 
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player");
         rb = GetComponent<Rigidbody2D> ();
         speed = Random.Range(minimumSpeed, maximumSpeed);
         setExtraPoints();
     }
 
     void Update() {
-        rotate();
+        if(!followRotation) rotateUniform();
+        else rotateFollow();
         movement();
     }
 
     void movement() {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-
         if(player != null) {
             transform.position += 
             Vector3.Normalize(player.transform.position - transform.position) 
@@ -39,7 +42,12 @@ public class FollowPlayer : MonoBehaviour
         GetComponent<Enemy> ().points += extraPoints;
     }
 
-    void rotate() {
+    void rotateUniform() {
         transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
+    }
+
+    void rotateFollow() {
+        if(player != null) 
+            transform.up = transform.position - player.transform.position;
     }
 }

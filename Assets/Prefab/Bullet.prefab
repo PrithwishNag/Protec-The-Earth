@@ -119,9 +119,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.031967163, y: 0.0029060245}
+  m_Offset: {x: 0.0027749166, y: 0.027997509}
   serializedVersion: 2
-  m_Radius: 0.11639178
+  m_Radius: 0.09516052
 --- !u!114 &4426243108506240704
 MonoBehaviour:
   m_ObjectHideFlags: 0

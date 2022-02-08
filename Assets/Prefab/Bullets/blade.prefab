@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3211106277613250295}
   - component: {fileID: 4738434329826647844}
   - component: {fileID: 6279474400090989226}
+  - component: {fileID: -7092686099766036029}
   m_Layer: 0
   m_Name: blade
   m_TagString: Enemy
@@ -187,5 +188,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minimumSpeed: 1
   maximumSpeed: 5
-  followRotation: 0
-  rotationSpeed: 480
+--- !u!114 &-7092686099766036029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211106277613250290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5ea5c2d54d9904da497b7e825aefc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  folloawbleTag: Precious
+  rotationSpeed: 1

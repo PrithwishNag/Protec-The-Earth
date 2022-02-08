@@ -6,8 +6,8 @@ public class FollowPlayer : MonoBehaviour
 {
     public float minimumSpeed = 1;
     public float maximumSpeed = 5;
-    public bool followRotation = false;
-    public float rotationSpeed = 1f;
+    // public bool followRotation = false;
+    // public float rotationSpeed = 1f;
 
     Rigidbody2D rb;
     float speed;
@@ -22,8 +22,8 @@ public class FollowPlayer : MonoBehaviour
     }
 
     void Update() {
-        if(!followRotation) rotateUniform();
-        else rotateFollow();
+        // if(!followRotation) rotateUniform();
+        // else rotateFollow();
         movement();
     }
 
@@ -42,12 +42,12 @@ public class FollowPlayer : MonoBehaviour
         GetComponent<Enemy> ().points += extraPoints;
     }
 
-    void rotateUniform() {
-        transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
-    }
+    // void rotateUniform() {
+    //     transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
+    // }
 
-    void rotateFollow() {
-        if(player != null) 
-            transform.up = transform.position - player.transform.position;
-    }
+    // void rotateFollow() {
+    //     if(player != null) 
+    //         transform.up = transform.position - player.transform.position;
+    // }
 }

@@ -17,7 +17,8 @@ GameObject:
   - component: {fileID: 3673314999589496015}
   - component: {fileID: 3673314999589496010}
   - component: {fileID: 3673314999589496011}
-  - component: {fileID: -8746485217345407215}
+  - component: {fileID: 1066518062726499408}
+  - component: {fileID: 5922356683756652090}
   m_Layer: 0
   m_Name: BigStone1
   m_TagString: Enemy
@@ -4975,7 +4976,7 @@ MonoBehaviour:
   particles: {fileID: 3734883750162007236, guid: 4ba815fb889fc5441b51e6996cae212b, type: 3}
   cameraShakeDuration: 0.3
   cameraShakeMagnitude: 0.5
---- !u!114 &-8746485217345407215
+--- !u!114 &1066518062726499408
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4984,9 +4985,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 3673314999589496005}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a322643da89373741b7286efadf69214, type: 3}
+  m_Script: {fileID: 11500000, guid: 40c0721a55527e746aad2a8c8460d0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 0.5
-  maximumSpeed: 1.5
+  minimumSpeed: 1
+  maximumSpeed: 5
   rotationSpeed: 1
+--- !u!114 &5922356683756652090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3673314999589496005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5ea5c2d54d9904da497b7e825aefc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  folloawbleTag: 
+  rotationSpeed: 0

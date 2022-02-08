@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4738434329826647844}
   - component: {fileID: 4723417767101880033}
   - component: {fileID: -2901905785440785793}
+  - component: {fileID: 7132366207104568178}
   - component: {fileID: 3310322290683929316}
   m_Layer: 0
   m_Name: ParticleRandom
@@ -4850,6 +4851,8 @@ MonoBehaviour:
   damage: 10
   points: 20
   isCrashable: 1
+  selfDamaging: 0
+  selfDamage: 10
   onDeath:
     m_PersistentCalls:
       m_Calls:
@@ -4961,6 +4964,20 @@ MonoBehaviour:
   minimumSpeed: 1
   maximumSpeed: 4
   rotationSpeed: 1
+--- !u!114 &7132366207104568178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211106277613250290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5ea5c2d54d9904da497b7e825aefc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  folloawbleTag: 
+  rotationSpeed: 0
 --- !u!114 &3310322290683929316
 MonoBehaviour:
   m_ObjectHideFlags: 0

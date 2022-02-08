@@ -23,7 +23,7 @@ public class EnemyShoot : MonoBehaviour
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if(player == null) return;
-        transform.up = transform.position - player.transform.position;
+        // transform.up = transform.position - player.transform.position;
 
         if(recoil) {
             if(Time.time >= nextShootTime) {

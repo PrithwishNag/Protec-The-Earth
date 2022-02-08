@@ -6,7 +6,7 @@ public class FocusedMovement : MonoBehaviour
 {
     public float minimumSpeed = 1;
     public float maximumSpeed = 5;
-    public float rotationSpeed = 1f;
+    // public float rotationSpeed = 1f;
     Rigidbody2D rb;
     float speed;
 
@@ -19,7 +19,7 @@ public class FocusedMovement : MonoBehaviour
     }
 
     void Update() {
-        rotate();
+        // rotate();
     }
 
     void movement() {
@@ -38,7 +38,7 @@ public class FocusedMovement : MonoBehaviour
         GetComponent<Enemy> ().points += extraPoints;
     }
 
-    void rotate() {
-        transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
-    }
+    // void rotate() {
+    //     transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
+    // }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Spaceship : MonoBehaviour
 {
@@ -12,10 +13,13 @@ public class Spaceship : MonoBehaviour
     private Vector3 orgPos;
     private GameObject precious;
     private bool done = false;
+    public UnityEvent onDone;
 
     // Start is called before the first frame update
     void Start()
     {
+        GetComponent<Rigidbody2D> ().isKinematic = true;
+
         precious = GameObject.FindGameObjectWithTag("Precious");
         if(precious == null) return;
         // Point towards precious
@@ -36,7 +40,8 @@ public class Spaceship : MonoBehaviour
             if(dist <= travelDistance) {
                 transform.position += (precious.transform.position - transform.position) * speed * Time.deltaTime;
             } else {
-                GetComponent<EnemyShoot> ().shoot = true;
+                // GetComponent<EnemyShoot> ().shoot = true;
+                onDone.Invoke();
                 done = true;
             }
         }

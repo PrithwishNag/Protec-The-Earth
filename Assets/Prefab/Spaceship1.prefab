@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 805946800632285199}
   - component: {fileID: 1681761169731242179}
   m_Layer: 0
-  m_Name: Spaceship
+  m_Name: Spaceship1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -971,7 +971,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 100
+      scalar: 0
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1024,7 +1024,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 50
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -4966,7 +4966,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805946800632285191}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1545a94b50c6efc459749e83ce44d0e0, type: 3}
   m_Name: 
@@ -4974,7 +4974,7 @@ MonoBehaviour:
   shootable: {fileID: 3211106277613250290, guid: 6f54fd30af4d96b45bfb516515f52ec9, type: 3}
   shootpoint: {fileID: 805946801147135793}
   attackRate: 0.25
-  shoot: 0
+  recoil: 1
 --- !u!114 &1681761169731242179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4990,6 +4990,21 @@ MonoBehaviour:
   minimumDistance: 5
   maximumDistance: 8
   speed: 0.3
+  onDone:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 805946800632285199}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &805946801147135758
 GameObject:
   m_ObjectHideFlags: 0

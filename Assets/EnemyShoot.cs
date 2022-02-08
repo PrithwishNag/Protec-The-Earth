@@ -6,9 +6,8 @@ public class EnemyShoot : MonoBehaviour
 {
     public GameObject shootable;
     public Transform shootpoint;
-    // public Transform bodypoint;
     public float attackRate;
-    public bool shoot = true;
+    public bool recoil = false;
 
     private float nextShootTime;
     private Vector3 orgPos;
@@ -22,10 +21,11 @@ public class EnemyShoot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(shoot) {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if(player == null) return;
-            transform.up = transform.position - player.transform.position;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if(player == null) return;
+        transform.up = transform.position - player.transform.position;
+
+        if(recoil) {
             if(Time.time >= nextShootTime) {
                 transform.position = orgPos;
                 Instantiate(shootable, shootpoint.position, Quaternion.identity);
@@ -37,7 +37,10 @@ public class EnemyShoot : MonoBehaviour
                 * Time.deltaTime;
             }
         } else {
-            orgPos = transform.position;
+            if(Time.time >= nextShootTime) {
+                Instantiate(shootable, shootpoint.position, Quaternion.identity);
+                nextShootTime = Time.time + 1/attackRate;
+            }
         }
     }
 }

@@ -4974,8 +4974,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   particles: {fileID: 3734883750162007236, guid: 4ba815fb889fc5441b51e6996cae212b, type: 3}
-  cameraShakeDuration: 0.3
-  cameraShakeMagnitude: 0.5
+  cameraShakeDuration: 0.4
+  cameraShakeMagnitude: 0.07
+  cameraShakeRotation: 1.2
 --- !u!114 &1066518062726499408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4988,9 +4989,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c0721a55527e746aad2a8c8460d0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 1
-  maximumSpeed: 5
-  rotationSpeed: 1
+  minimumSpeed: 0.5
+  maximumSpeed: 1.5
 --- !u!114 &5922356683756652090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5004,4 +5004,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   folloawbleTag: 
-  rotationSpeed: 0
+  rotationSpeed: 10
+  point: 1

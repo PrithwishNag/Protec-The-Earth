@@ -4,34 +4,46 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
+    public float duration;
+    public float magnitude;
+    public float rotation;
     public GameObject cam;
 
-    public IEnumerator Shake(float duration, float magnitude) {
+    void Update() {
+        if(Input.GetKeyDown(KeyCode.T))
+            Shake(duration, magnitude, rotation);
+    }
+
+    public void Shake(float duration, float magnitude, float rotation) {
+        StartCoroutine(ShakeCoroutine(duration, magnitude, rotation));
+    }
+
+    private IEnumerator ShakeCoroutine(float duration, float magnitude, float rotation) {
         
         Vector3 orgPosition = cam.transform.position;
         float elapsed = 0;
-        bool turn = false;
+        bool turn = true;
+        float total = 0;
 
         while(elapsed <= duration) {
 
-            // float x = Random.Range(-1, 1) * magnitude;
-            // float y = Random.Range(-1, 1) * magnitude;
-            float x;
-
             if(turn) {
-                x = -magnitude;
-                turn = false;
+                cam.transform.position = new Vector3(orgPosition.x + magnitude, orgPosition.y, orgPosition.z);
+                cam.transform.Rotate(new Vector3(0, 0, rotation));
+                total += magnitude;
+                if(total >= magnitude) turn = false;
             } else {
-                x = magnitude;
-                turn = true;
+                cam.transform.position = new Vector3(orgPosition.x - magnitude, orgPosition.y, orgPosition.z);
+                cam.transform.Rotate(new Vector3(0, 0, -rotation));
+                total -= magnitude;
+                if(total <= -magnitude) turn = true;
             }
-            
-
-            cam.transform.position = new Vector3(orgPosition.x + x, orgPosition.y, orgPosition.z);
 
             elapsed += Time.deltaTime;
 
             yield return null;
         }
+
+        cam.transform.rotation = Quaternion.identity;
     }
 }

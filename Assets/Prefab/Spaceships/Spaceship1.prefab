@@ -4892,8 +4892,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   particles: {fileID: 7410679215681704819, guid: 9ca0f996694bb5e48bd74304e259a087, type: 3}
-  cameraShakeDuration: 0.3
-  cameraShakeMagnitude: 0.5
+  cameraShakeDuration: 0.5
+  cameraShakeMagnitude: 0.08
+  cameraShakeRotation: 1.6
 --- !u!199 &805946800632285197
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -5020,6 +5021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   folloawbleTag: Player
   rotationSpeed: 0
+  point: 1
 --- !u!1 &805946801147135758
 GameObject:
   m_ObjectHideFlags: 0

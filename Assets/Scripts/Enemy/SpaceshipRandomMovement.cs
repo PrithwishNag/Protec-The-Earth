@@ -23,7 +23,6 @@ public class SpaceshipRandomMovement : MonoBehaviour
     {
         if(getDistance(transform.position, point) < 0.1) {
             point = findRandomPoint();
-            Debug.Log(point);
         } else {
             move(point);
         }

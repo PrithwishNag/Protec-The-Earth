@@ -4867,6 +4867,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onResetLevel:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6279474400090989226}
+        m_TargetAssemblyTypeName: FollowPlayer, Assembly-CSharp
+        m_MethodName: ResetLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onIncLevel:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6279474400090989226}
+        m_TargetAssemblyTypeName: FollowPlayer, Assembly-CSharp
+        m_MethodName: IncLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4738434329826647844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4963,6 +4993,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minimumSpeed: 1.5
   maximumSpeed: 3
+  speedIncreamentor: 0.25
+  speedLimits:
+  - 2
+  - 3.5
+  - 3
+  - 4.5
 --- !u!114 &4007814538998391491
 MonoBehaviour:
   m_ObjectHideFlags: 0

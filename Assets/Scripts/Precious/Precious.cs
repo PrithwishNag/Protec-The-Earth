@@ -8,6 +8,7 @@ public class Precious : MonoBehaviour
     public float maxHealth = 100;
     public float rotationSpeed;
     public PreciousBar bar;
+    public ParticleSystem particlesOnDestroy;
 
     private GameManager gm;
 
@@ -37,6 +38,7 @@ public class Precious : MonoBehaviour
 
     void die() {
         gm.gameOver();
+        Instantiate(particlesOnDestroy, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }
 }

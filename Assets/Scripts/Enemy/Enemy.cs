@@ -13,6 +13,8 @@ public class Enemy : MonoBehaviour
     public bool selfDamaging = false;
     public float selfDamage = 10;
     public UnityEvent onDeath;
+    public UnityEvent onResetLevel;
+    public UnityEvent onIncLevel;
 
     private GameManager gm;
     private bool isDead = false;
@@ -51,6 +53,7 @@ public class Enemy : MonoBehaviour
             if(!isDead) {
                 isDead = true;
                 go.GetComponent<Player> ().hit();
+                go.GetComponent<Player> ().addForce(transform.position);
                 die();
             }
         }
@@ -86,5 +89,13 @@ public class Enemy : MonoBehaviour
     void die() {
         onDeath.Invoke();
         Destroy(this.gameObject);
+    }
+
+    public void ResetLevel() {
+        onResetLevel.Invoke();
+    }
+
+    public void IncLevel() {
+        onIncLevel.Invoke();
     }
 }

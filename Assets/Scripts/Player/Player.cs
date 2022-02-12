@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     public int maxLife = 3;
     public PlayerLife playerLifeUI;
     public Transform bound;
+    public ParticleSystem particlesOnDestroy;
 
     private Rigidbody2D rb;
     private float boundaryRadiusSq;
@@ -77,8 +78,27 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void addForce(Vector3 dir) {
+        StartCoroutine(push(dir));
+    }
+
+    IEnumerator push(Vector3 dir) {
+        float elapsed = 0f;
+        float duration = 0.5f;
+
+        while(elapsed < duration) {
+            transform.position += Vector3.Normalize(transform.position - dir) 
+            * 3f
+            * Time.deltaTime;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+    }
+
     void die() {
         gm.gameOver();
+        Instantiate(particlesOnDestroy, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }
 }

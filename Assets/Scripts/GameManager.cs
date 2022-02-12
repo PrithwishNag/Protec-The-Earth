@@ -6,14 +6,14 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public TMP_Text scoreText;
-    private int score = 0;
     private static GameManager instance;
-    public GameObject spawn;
-    public GameObject[] enemies;
-    private bool isGameOver = false;
+
+    public TMP_Text scoreText;
     public GameObject gameOverUI; 
     public bool inputEnabled = true;
+
+    private int score = 0;
+    private bool isGameOver = false;
 
     void Awake() {
         if(instance == null) {
@@ -24,19 +24,13 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
-
+        GetComponent<Level> ().enabled = true;
     }
 
     void Update() {
-        if(Input.GetButtonDown("Submit")) {
-            randomSpawn();
-        }
-    }
-
-    void randomSpawn() {
-        int idx = Random.Range(0, enemies.Length);
-        // spawn.GetComponent<Spawn> ().spawn(enemies[idx]);
-        spawn.GetComponent<Spawn> ().spawn(enemies[idx]);
+        // if(Input.GetButtonDown("Submit")) {
+        //     GetComponent<Level> ().enabled = true;
+        // }
     }
 
     public void addScore(int points) {
@@ -52,6 +46,7 @@ public class GameManager : MonoBehaviour
         if(!isGameOver)  {
             isGameOver = true;
             inputEnabled = false;
+            GetComponent<Level> ().enabled = false;
             Invoke("displayGameOverScreen", 1f);
         }
     }

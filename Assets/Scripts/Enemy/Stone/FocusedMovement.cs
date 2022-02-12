@@ -4,9 +4,12 @@ using UnityEngine;
 
 public class FocusedMovement : MonoBehaviour
 {
-    public float minimumSpeed = 1;
-    public float maximumSpeed = 5;
-    // public float rotationSpeed = 1f;
+    public float minimumSpeed;
+    public float maximumSpeed;
+    public float speedIncreamentor = 0.25f;
+
+    public float[] speedLimits;
+
     Rigidbody2D rb;
     float speed;
 
@@ -16,10 +19,6 @@ public class FocusedMovement : MonoBehaviour
         speed = Random.Range(minimumSpeed, maximumSpeed);
         movement();
         setExtraPoints();
-    }
-
-    void Update() {
-        // rotate();
     }
 
     void movement() {
@@ -38,7 +37,16 @@ public class FocusedMovement : MonoBehaviour
         GetComponent<Enemy> ().points += extraPoints;
     }
 
-    // void rotate() {
-    //     transform.Rotate(new Vector3(0, 0, rotationSpeed) * Time.deltaTime);
-    // }
+    public void ResetLevel() {
+        minimumSpeed = speedLimits[0];
+        maximumSpeed = speedLimits[1];
+    }
+
+    public void IncLevel() {
+        if(maximumSpeed < speedLimits[3]) {
+            maximumSpeed += speedIncreamentor;
+        } else if(minimumSpeed < speedLimits[2]) {
+            minimumSpeed += speedIncreamentor;
+        }
+    }
 }

@@ -4857,8 +4857,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6bce753ef2e88844a3e49754c531327, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 1500
-  maxHealth: 100
+  health: 1000
+  maxHealth: 1000
   damage: 10
   points: 250
   isCrashable: 0
@@ -4879,6 +4879,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onResetLevel:
+    m_PersistentCalls:
+      m_Calls: []
+  onIncLevel:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &-1245556250582046283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4989,9 +4995,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65e8e6cbbbcda8c48a62ea1ce73fad75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumDistance: 5
+  minimumDistance: 4
   maximumDistance: 8
-  speed: 0.3
+  speed: 0.2
   onDone:
     m_PersistentCalls:
       m_Calls:

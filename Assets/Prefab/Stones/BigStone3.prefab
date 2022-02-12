@@ -4946,6 +4946,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onResetLevel:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onIncLevel:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3673314999589496010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4991,6 +5021,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minimumSpeed: 0.5
   maximumSpeed: 1.5
+  speedIncreamentor: 0.1
+  speedLimits:
+  - 0.5
+  - 1.5
+  - 1
+  - 2.5
 --- !u!114 &-942989075840963773
 MonoBehaviour:
   m_ObjectHideFlags: 0

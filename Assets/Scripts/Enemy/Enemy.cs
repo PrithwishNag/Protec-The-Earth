@@ -71,7 +71,7 @@ public class Enemy : MonoBehaviour
                 if(!isDead) {
                     isDead = true;
                     go.GetComponent<Enemy> ().takeDamage(selfDamage);
-                    die();
+                    death();
                 }
             }
         }
@@ -81,6 +81,9 @@ public class Enemy : MonoBehaviour
     void death() {
         if(!isDead) {
             isDead = true;
+            GameObject.FindGameObjectWithTag("GameManager")
+            .GetComponent<Level> ()
+            .addKill();
             gm.addScore(points);
             die();
         }

@@ -4849,7 +4849,7 @@ MonoBehaviour:
   health: 100
   maxHealth: 100
   damage: 10
-  points: 20
+  points: 15
   isCrashable: 1
   selfDamaging: 0
   selfDamage: 10
@@ -4992,8 +4992,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c0721a55527e746aad2a8c8460d0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 1.5
-  maximumSpeed: 3
+  minimumSpeed: 2
+  maximumSpeed: 3.5
   speedIncreamentor: 0.25
   speedLimits:
   - 2

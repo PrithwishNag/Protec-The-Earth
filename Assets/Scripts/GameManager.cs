@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -11,6 +12,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text scoreText;
     public GameObject gameOverUI; 
     public bool inputEnabled = true;
+    public UnityEvent start;
 
     private int score = 0;
     private bool isGameOver = false;
@@ -24,13 +26,21 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
-        GetComponent<Level> ().enabled = true;
+        Invoke("startGame", 1.2f);
     }
 
     void Update() {
         // if(Input.GetButtonDown("Submit")) {
         //     GetComponent<Level> ().enabled = true;
         // }
+    }
+
+    void startGame() {
+        start.Invoke();
+    }
+
+    public void setInputEnabled(bool x) {
+        inputEnabled = x;
     }
 
     public void addScore(int points) {

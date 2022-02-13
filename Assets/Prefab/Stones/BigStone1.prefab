@@ -4915,7 +4915,7 @@ MonoBehaviour:
   health: 300
   maxHealth: 200
   damage: 30
-  points: 50
+  points: 70
   isCrashable: 1
   selfDamaging: 0
   selfDamage: 10

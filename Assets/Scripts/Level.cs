@@ -13,24 +13,62 @@ public class EnemyStat {
 public class Level : MonoBehaviour
 {
     public GameObject spawn;
-    public GameObject info;
+    public GameObject info1;
+    public GameObject info2;
     public int overCount = 5;
     public int additionalCount;
     public float duration = 5f;
     public float minDuration = 3f;
     public float durationIncrementor = 0.1f;
     public EnemyStat[] enemies;
+    public string[] killName;
     
     private int index = 0;
     private int count = 0;
     private int nextCount = 0;
     private float factors = 0;
+    private bool endless = false;
+    private int killCount = 0;
 
     // Start is called before the first frame update
     void Start()
     {
         resetAllLevels();
         StartCoroutine(Spawn());
+    }
+
+    public void addKill() {
+        killCount++;
+        StartCoroutine(checkKillSeries(killCount));
+    }
+
+    private IEnumerator checkKillSeries(int prevKillCount) {
+        
+        float elapsed = 0f;
+        float duration = 3f;
+        bool inc = false;
+
+        while(elapsed < duration) {
+            if(prevKillCount == killCount - 1) {
+                inc = true;
+                info2.GetComponent<TMP_Text> ().text = killCountName(killCount);
+                info2.GetComponent<Animator> ().SetTrigger("Show");
+                break;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if(!inc) killCount = 0;
+    }
+
+    private string killCountName(int kills) {
+        if(kills < killName.Length) {
+            return killName[kills - 2];
+        } else {
+            return killName[killName.Length - 1];
+        }
     }
     
     private IEnumerator Spawn() {
@@ -73,13 +111,16 @@ public class Level : MonoBehaviour
                 duration += durationIncrementor;
             }
             incAllLevels();
-            displayLevel("Endless");
+            if(!endless) {
+                displayLevel("Endless");
+                endless = true;
+            }
         }
     }
 
     private void displayLevel(string str) {
-        info.GetComponent<TMP_Text> ().text = str;
-        info.GetComponent<Animator> ().SetTrigger("Show");
+        info1.GetComponent<TMP_Text> ().text = str;
+        info1.GetComponent<Animator> ().SetTrigger("Show");
     }
 
     private void resetAllLevels() {

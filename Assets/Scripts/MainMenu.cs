@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public void Play () {
-        Invoke("loadGame", 1f);
+        Invoke("loadGame", 1.2f);
     }
 
     void loadGame() {

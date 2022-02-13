@@ -8264,7 +8264,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e236dc981129248b8dbc8d2f06a539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 100
+  health: 80
   maxHealth: 100
   rotationSpeed: 5
   bar: {fileID: 1974758721}
@@ -13789,3 +13789,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 1974758720}
+--- !u!1001 &6841661714025419507
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.012981892
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235686, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841661715786235708, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
+      propertyPath: m_Name
+      value: EarthHeal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}

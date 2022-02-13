@@ -36,6 +36,14 @@ public class Precious : MonoBehaviour
         bar.setHealth(this.health);
     }
 
+    public void addHealth(float health) {
+        if(this.health + health <= this.maxHealth) 
+            this.health += health;
+        else 
+            this.health = this.maxHealth;
+        bar.setHealth(this.health);
+    }
+
     void die() {
         gm.gameOver();
         Instantiate(particlesOnDestroy, transform.position, Quaternion.identity);

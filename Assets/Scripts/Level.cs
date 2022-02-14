@@ -21,6 +21,7 @@ public class Level : MonoBehaviour
     public float minDuration = 3f;
     public float durationIncrementor = 0.1f;
     public EnemyStat[] enemies;
+    public GameObject preciousHeal;
     public string[] killName;
     
     private int index = 0;
@@ -29,12 +30,15 @@ public class Level : MonoBehaviour
     private float factors = 0;
     private bool endless = false;
     private int killCount = 0;
+    private Precious precious;
 
     // Start is called before the first frame update
     void Start()
     {
+        precious = GameObject.FindGameObjectWithTag("Precious").GetComponent<Precious> ();
         resetAllLevels();
-        StartCoroutine(Spawn());
+        StartCoroutine(SpawnEnemy());
+        StartCoroutine(SpawnPowerUps());
     }
 
     public void addKill() {
@@ -71,32 +75,46 @@ public class Level : MonoBehaviour
         }
     }
     
-    private IEnumerator Spawn() {
+    private IEnumerator SpawnEnemy() {
 
         float elapsed = 0f;
 
         while(true) {
             
             if(elapsed >= duration) {
-                temp();
+                if(count == nextCount) nextLevel(); 
+                randomSpawnEnemy();
+                count++;
                 elapsed = 0f;
             } 
-            elapsed += Time.deltaTime; 
 
+            elapsed += Time.deltaTime; 
             yield return null;
         }
     }
 
-    private void temp() {
+    private IEnumerator SpawnPowerUps() {
         
-        if(count == nextCount) {
-            nextLevel(); 
-        } 
+        float elapsed = 0f;
+        float minDuration = 20f;
+        float maxDuration = 25f;
 
-        randomSpawn();
-
-        count++;
+        float duration = Random.Range(minDuration, maxDuration);
+        
+        while(true) {
+            if(precious != null && precious.health < precious.maxHealth) {
+                if(elapsed >= duration) {
+                    spawn.GetComponent<Spawn> ().spawn(preciousHeal);
+                    elapsed = 0f;
+                }
+            } else {
+                elapsed = 0f;
+            }
+            elapsed += Time.deltaTime; 
+            yield return null;
+        }
     }
+
 
     private void nextLevel() {
         if(index < enemies.Length) {
@@ -135,7 +153,7 @@ public class Level : MonoBehaviour
         }
     }
 
-    private void randomSpawn() {
+    private void randomSpawnEnemy() {
         float r = Random.Range(0, factors);
         float f = 0;
         for(int i=0;i<enemies.Length;i++) {

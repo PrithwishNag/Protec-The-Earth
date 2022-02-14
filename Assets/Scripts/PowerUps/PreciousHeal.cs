@@ -9,10 +9,10 @@ public class PreciousHeal : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other) {
         if(other.gameObject.CompareTag("Player")) {
             GameObject precious = GameObject.FindGameObjectWithTag("Precious");
-            if(precious == null) return;
-            precious.GetComponent<Precious> ().addHealth(heal);
-            GetComponent<ParticlesOnDestroy> ().enableParticleBurst();
-            Destroy(this.gameObject);
+            if(precious != null) {
+                precious.GetComponent<Precious> ().addHealth(heal);
+                Destroy(this.gameObject);
+            }
         }
     }
 }

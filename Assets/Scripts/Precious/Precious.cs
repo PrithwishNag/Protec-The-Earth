@@ -2,6 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
+public class PreciousSprites {
+    public Sprite sprite;
+    public float maxHealth;
+}
+
 public class Precious : MonoBehaviour
 {
     public float health = 100;
@@ -9,6 +15,8 @@ public class Precious : MonoBehaviour
     public float rotationSpeed;
     public PreciousBar bar;
     public ParticleSystem particlesOnDestroy;
+    public ParticleSystem particlesOnHeal;
+    public PreciousSprites[] preciousSprites;
 
     private GameManager gm;
 
@@ -34,6 +42,7 @@ public class Precious : MonoBehaviour
             die();
         }
         bar.setHealth(this.health);
+        checkCondition();
     }
 
     public void addHealth(float health) {
@@ -42,10 +51,21 @@ public class Precious : MonoBehaviour
         else 
             this.health = this.maxHealth;
         bar.setHealth(this.health);
+        checkCondition();
+        ParticleSystem healPs = Instantiate(particlesOnHeal, transform.position, Quaternion.identity);
+        Destroy(healPs, 2f);
+    }
+
+    private void checkCondition() {
+        for(int i=0;i < preciousSprites.Length;i++) {
+            if(this.health <= preciousSprites[i].maxHealth) {
+                GetComponent<SpriteRenderer> ().sprite = preciousSprites[i].sprite;
+            }
+        }
     }
 
     void die() {
-        gm.gameOver();
+        gm.gameOver(2f);
         Instantiate(particlesOnDestroy, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }

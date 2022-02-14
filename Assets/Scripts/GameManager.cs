@@ -52,12 +52,12 @@ public class GameManager : MonoBehaviour
         scoreText.text = score.ToString();
     }
 
-    public void gameOver() {
+    public void gameOver(float duration) {
         if(!isGameOver)  {
             isGameOver = true;
             inputEnabled = false;
             GetComponent<Level> ().enabled = false;
-            Invoke("displayGameOverScreen", 1f);
+            Invoke("displayGameOverScreen", duration);
         }
     }
 

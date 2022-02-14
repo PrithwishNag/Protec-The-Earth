@@ -97,7 +97,7 @@ public class Player : MonoBehaviour
     }
 
     void die() {
-        gm.gameOver();
+        gm.gameOver(1f);
         Instantiate(particlesOnDestroy, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
     }

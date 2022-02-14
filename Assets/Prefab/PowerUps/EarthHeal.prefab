@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 6841661715786235681}
   - component: {fileID: 6841661715786235683}
   - component: {fileID: 6841661715786235682}
-  - component: {fileID: -2044551452755251650}
   m_Layer: 0
   m_Name: EarthHeal
   m_TagString: Untagged
@@ -121,18 +120,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.033282757, y: 0.06101778}
+  m_Offset: {x: 0.0004734993, y: -0.57465136}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.0625, y: 2.125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.66717434, y: 0.6338932}
+  m_Size: {x: 0.65077114, y: 0.59288234}
   m_EdgeRadius: 0
 --- !u!114 &6841661715786235683
 MonoBehaviour:
@@ -161,19 +160,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minimumSpeed: 1.5
   maximumSpeed: 2.5
---- !u!114 &-2044551452755251650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6841661715786235708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d0e5c1cbcd31674785f91a93d95a6bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  particles: {fileID: 3734883750162007236, guid: 18f4d314245f3c44c8783da40efbed70, type: 3}
-  cameraShakeDuration: 0
-  cameraShakeMagnitude: 0
-  cameraShakeRotation: 0

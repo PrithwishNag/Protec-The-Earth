@@ -4992,13 +4992,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minimumSpeed: 1.5
-  maximumSpeed: 3
+  maximumSpeed: 2.5
   speedIncreamentor: 0.25
   speedLimits:
+  - 1.5
+  - 2.5
   - 2
   - 3.5
-  - 3
-  - 4.5
 --- !u!114 &-5279830771151863607
 MonoBehaviour:
   m_ObjectHideFlags: 0

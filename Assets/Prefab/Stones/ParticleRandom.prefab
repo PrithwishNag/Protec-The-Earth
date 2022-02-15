@@ -4992,14 +4992,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c0721a55527e746aad2a8c8460d0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 2
-  maximumSpeed: 3.5
+  minimumSpeed: 1.5
+  maximumSpeed: 2.5
   speedIncreamentor: 0.25
   speedLimits:
+  - 1.5
+  - 2.5
   - 2
   - 3.5
-  - 3
-  - 4.5
 --- !u!114 &7132366207104568178
 MonoBehaviour:
   m_ObjectHideFlags: 0

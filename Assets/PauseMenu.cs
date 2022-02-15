@@ -15,7 +15,6 @@ public class PauseMenu : MonoBehaviour
     }
 
     private void disablePauseMenu () {
-        Debug.Log("gg");
         gameObject.SetActive(false);
     }
 

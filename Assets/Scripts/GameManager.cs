@@ -63,8 +63,20 @@ public class GameManager : MonoBehaviour
 
     void displayGameOverScreen() {
         TMP_Text scoreTMP = gameOverUI.transform.GetChild(2).gameObject.GetComponent<TMP_Text> ();
+        if(getHighscore() < score) {
+            gameOverUI.transform.GetChild(1).gameObject.GetComponent<TMP_Text> ().text = "Highscore";
+            setHighscore(score);
+        }
         scoreTMP.text = score.ToString();
         gameOverUI.SetActive(true);
+    }
+
+    int getHighscore() {
+        return PlayerPrefs.GetInt("Highscore");
+    }
+
+    void setHighscore(int score) {
+        PlayerPrefs.SetInt("Highscore", score);
     }
 
     public void Retry() {

@@ -4912,8 +4912,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6bce753ef2e88844a3e49754c531327, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 300
-  maxHealth: 200
+  health: 250
+  maxHealth: 250
   damage: 30
   points: 70
   isCrashable: 1

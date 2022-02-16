@@ -8,6 +8,7 @@ public class EnemyStat {
     public GameObject enemy;
     public float factor;
     public int minCount;
+    public float duration;
 }
 
 public class Level : MonoBehaviour
@@ -17,9 +18,7 @@ public class Level : MonoBehaviour
     public GameObject info2;
     public int overCount = 5;
     public int additionalCount;
-    public float duration = 5f;
-    public float minDuration = 3f;
-    public float durationIncrementor = 0.1f;
+    public float duration = 3f;
     public EnemyStat[] enemies;
     public GameObject preciousHeal;
     public string[] killName;
@@ -120,14 +119,14 @@ public class Level : MonoBehaviour
         if(index < enemies.Length) {
             nextCount += enemies[index].minCount + (int)Random.Range(0, additionalCount);
             factors += enemies[index].factor;
-            duration += durationIncrementor;
+            duration += enemies[index].duration;
             displayLevel("Level " + (index+1));
             index++;
         } else {
             nextCount += overCount + (int)Random.Range(0, additionalCount);
-            if(duration + durationIncrementor <= minDuration) {
-                duration += durationIncrementor;
-            }
+            // if(duration + durationIncrementor <= minDuration) {
+            //     duration += durationIncrementor;
+            // }
             incAllLevels();
             if(!endless) {
                 displayLevel("Endless");

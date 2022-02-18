@@ -11,6 +11,7 @@ TagManager:
   - CameraShakeManager
   - BackgroundAudio
   - EffectAudio
+  - SoundManager
   layers:
   - Default
   - TransparentFX

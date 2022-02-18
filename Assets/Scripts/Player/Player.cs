@@ -5,7 +5,6 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     public float movementSpeed = 5;
-    public Joystick joystick_movement;
     public int life = 3;
     public int maxLife = 3;
     public PlayerLife playerLifeUI;
@@ -61,9 +60,13 @@ public class Player : MonoBehaviour
 
     void movement() {
         if(gm.inputEnabled) {
-            var moveH = joystick_movement.Horizontal;//Input.GetAxis("Horizontal");
-            var moveV = joystick_movement.Vertical;//Input.GetAxis("Vertical");
+            var moveH = Input.GetAxis("Horizontal");
+            var moveV = Input.GetAxis("Vertical");
             transform.position += new Vector3(moveH, moveV, 0) * Time.deltaTime * movementSpeed;
+            
+            Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 direction = mousePosition - (Vector2)transform.position;
+            transform.up = direction;
         }
     }
 

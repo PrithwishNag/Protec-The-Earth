@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class Shoot : MonoBehaviour
 {
@@ -9,8 +8,8 @@ public class Shoot : MonoBehaviour
     public GameObject bullet;
     public float speed;
     public float shootRate;
-    public Joystick joystick_shoot;
 
+    private bool pressed;
     private float nextShootTime = 0f;
     private GameManager gm;
 
@@ -29,15 +28,21 @@ public class Shoot : MonoBehaviour
     }
 
     void shoot () {
-        Vector2 dir = joystick_shoot.Direction;
-        if(Vector2.Distance(dir, new Vector2(0, 0)) > 0) {
-            transform.up = dir;
+        if(Input.GetMouseButtonDown(0)) {
+            pressed = true;
+        }
+
+        if(pressed) {
             if(Time.time >= nextShootTime) {
                 GameObject spawnedBullet = Instantiate(bullet, shootpoint.position, transform.rotation);
                 Vector3 direction = Vector3.Normalize(shootpoint.position - transform.position);
                 spawnedBullet.GetComponent<Rigidbody2D> ().AddForce(direction * speed, ForceMode2D.Impulse);
                 nextShootTime = Time.time + 1/shootRate;
             }
+        }
+
+        if(Input.GetMouseButtonUp(0)) {
+            pressed = false;
         }
     }
 }

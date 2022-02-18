@@ -9,6 +9,8 @@ TagManager:
   - GameManager
   - Spawn
   - CameraShakeManager
+  - BackgroundAudio
+  - EffectAudio
   layers:
   - Default
   - TransparentFX

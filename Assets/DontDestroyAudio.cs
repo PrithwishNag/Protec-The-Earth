@@ -4,7 +4,14 @@ using UnityEngine;
 
 public class DontDestroyAudio : MonoBehaviour
 {
+    private static DontDestroyAudio instance;
+
     void Awake() {
-        DontDestroyOnLoad(this.gameObject);
+        if(instance == null) {
+            instance = this;
+            DontDestroyOnLoad(instance);
+        } else {
+            Destroy(gameObject);
+        }
     }
 }

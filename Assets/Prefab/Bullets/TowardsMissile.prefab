@@ -4877,6 +4877,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onResetLevel:
+    m_PersistentCalls:
+      m_Calls: []
+  onIncLevel:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &4738434329826647844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4889,9 +4895,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d0e5c1cbcd31674785f91a93d95a6bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  particles: {fileID: 7410679215681704819, guid: 9ca0f996694bb5e48bd74304e259a087, type: 3}
+  particles: {fileID: 7410679215681704819, guid: d71f36cf7d8b8054ca4fd1d20842662c, type: 3}
   cameraShakeDuration: 0.15
   cameraShakeMagnitude: 0.1
+  cameraShakeRotation: 0
 --- !u!199 &4723417767101880033
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -4972,6 +4979,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minimumSpeed: 5
   maximumSpeed: 8
+  speedIncreamentor: 0.25
+  speedLimits: []
 --- !u!114 &-4432198743174012139
 MonoBehaviour:
   m_ObjectHideFlags: 0

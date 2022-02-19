@@ -27,7 +27,7 @@ public class FadeOutBGAudio : MonoBehaviour
         float t = fadeTime;
         while (t > 0) {
             yield return null;
-            t+= factor * Time.deltaTime;
+            t+= factor * Time.unscaledDeltaTime;
             gameAudio.volume = t/fadeTime;
         }
         Destroy(GameObject.FindGameObjectWithTag("BackgroundAudio"));

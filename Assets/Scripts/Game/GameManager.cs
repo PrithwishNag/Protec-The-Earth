@@ -56,12 +56,14 @@ public class GameManager : MonoBehaviour
         if(!isGameOver)  {
             isGameOver = true;
             inputEnabled = false;
-            GetComponent<Level> ().enabled = false;
-            Invoke("displayGameOverScreen", duration);
+            Invoke("_gameOver", duration);
         }
     }
 
-    void displayGameOverScreen() {
+    void _gameOver() {
+        Time.timeScale = 0;
+        GetComponent<Level> ().enabled = false;
+
         TMP_Text scoreTMP = gameOverUI.transform.GetChild(2).gameObject.GetComponent<TMP_Text> ();
         if(getHighscore() < score) {
             gameOverUI.transform.GetChild(1).gameObject.GetComponent<TMP_Text> ().text = "Highscore";
@@ -80,18 +82,20 @@ public class GameManager : MonoBehaviour
     }
 
     public void Retry() {
-        Invoke("loadGame", 0.5f);
-    }
-
-    void loadGame() {
-        SceneManager.LoadScene("Game");
+        StartCoroutine(InvokeRealTime("Game", 0.5f));
     }
 
     public void MainMenu() {
-        Invoke("loadMainMenu", 0.5f);
+        StartCoroutine(InvokeRealTime("MainMenu", 0.5f));
     }
 
-    void loadMainMenu() {
-        SceneManager.LoadScene("MainMenu");
+    IEnumerator InvokeRealTime(string screen, float duration) {
+        float elapsed = 0f;
+        while(elapsed <= duration) {
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(screen);
     }
 }

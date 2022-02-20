@@ -71,6 +71,8 @@ public class GameManager : MonoBehaviour
         if(getHighscore() < score) {
             gameOverUI.transform.GetChild(1).gameObject.GetComponent<TMP_Text> ().text = "Highscore";
             setHighscore(score);
+            // GetComponent<GooglePlayGamesUtils> ().PostToLeaderboard(score);
+            GooglePlayGamesUtils.PostToLeaderboard(score);
         }
         scoreTMP.text = score.ToString();
         gameOverUI.SetActive(true);

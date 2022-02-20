@@ -9,7 +9,9 @@ public class MainMenu : MonoBehaviour
     public TMP_Text hscore;
 
     void Start () {
-        hscore.text = PlayerPrefs.GetInt("Highscore").ToString();
+        int score = PlayerPrefs.GetInt("Highscore");
+        hscore.text = score.ToString();
+        GooglePlayGamesUtils.PostToLeaderboard(score);
     }
 
     public void Play () {

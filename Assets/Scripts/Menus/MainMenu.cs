@@ -7,11 +7,12 @@ using TMPro;
 public class MainMenu : MonoBehaviour
 {
     public TMP_Text hscore;
+    const string hscoreString = "Highscore";
 
     void Start () {
-        int score = PlayerPrefs.GetInt("Highscore");
+        int score = PlayerPrefs.GetInt(hscoreString);
         hscore.text = score.ToString();
-        GooglePlayGamesUtils.PostToLeaderboard(score);
+        GooglePlayGamesUtils.CompareNSetHighScore(hscoreString, hscore);
     }
 
     public void Play () {

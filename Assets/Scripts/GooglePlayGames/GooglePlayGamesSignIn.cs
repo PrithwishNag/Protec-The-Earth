@@ -11,6 +11,7 @@ public class GooglePlayGamesSignIn : MonoBehaviour {
     private void Start()
     {
         AuthenticateUser();
+        DontDestroyOnLoad(this.gameObject);
     }
     
     void AuthenticateUser()

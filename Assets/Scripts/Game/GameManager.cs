@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     private int score = 0;
     private bool isGameOver = false;
+    private const string hscoreString = "Highscore";
 
     void Awake() {
         if(instance == null) {
@@ -30,11 +31,11 @@ public class GameManager : MonoBehaviour
         Invoke("startGame", 1.2f);
     }
 
-    void Update() {
-        // if(Input.GetButtonDown("Submit")) {
-        //     GetComponent<Level> ().enabled = true;
-        // }
-    }
+    // void Update() {
+    //     if(Input.GetButtonDown("Submit")) {
+    //         GetComponent<Level> ().enabled = true;
+    //     }
+    // }
 
     void startGame() {
         start.Invoke();
@@ -69,9 +70,8 @@ public class GameManager : MonoBehaviour
 
         TMP_Text scoreTMP = gameOverUI.transform.GetChild(2).gameObject.GetComponent<TMP_Text> ();
         if(getHighscore() < score) {
-            gameOverUI.transform.GetChild(1).gameObject.GetComponent<TMP_Text> ().text = "Highscore";
+            gameOverUI.transform.GetChild(1).gameObject.GetComponent<TMP_Text> ().text = hscoreString;
             setHighscore(score);
-            // GetComponent<GooglePlayGamesUtils> ().PostToLeaderboard(score);
             GooglePlayGamesUtils.PostToLeaderboard(score);
         }
         scoreTMP.text = score.ToString();
@@ -79,11 +79,11 @@ public class GameManager : MonoBehaviour
     }
 
     int getHighscore() {
-        return PlayerPrefs.GetInt("Highscore");
+        return PlayerPrefs.GetInt(hscoreString);
     }
 
     void setHighscore(int score) {
-        PlayerPrefs.SetInt("Highscore", score);
+        PlayerPrefs.SetInt(hscoreString, score);
     }
 
     public void Retry() {

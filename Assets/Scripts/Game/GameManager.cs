@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverUI; 
     public bool inputEnabled = true;
     public UnityEvent start;
+    public UnityEvent onGameOver;
 
     private int score = 0;
     private bool isGameOver = false;
@@ -63,6 +64,8 @@ public class GameManager : MonoBehaviour
     void _gameOver() {
         Time.timeScale = 0;
         GetComponent<Level> ().enabled = false;
+
+        onGameOver.Invoke();
 
         TMP_Text scoreTMP = gameOverUI.transform.GetChild(2).gameObject.GetComponent<TMP_Text> ();
         if(getHighscore() < score) {

@@ -26,11 +26,14 @@ public class GooglePlayGamesUtils : MonoBehaviour
 
     public static void ShowLeaderboardUI()
     {
-        PlayGamesPlatform.Instance.ShowLeaderboardUI(GPGSIds.leaderboard_high_score);
+        // Screen.orientation = ScreenOrientation.Portrait;
+        PlayGamesPlatform.Instance.ShowLeaderboardUI(GPGSIds.leaderboard_high_score, (UIStatus status) => {
+            // Screen.orientation = ScreenOrientation.LandscapeLeft;
+         });
     }
 
     public static void CompareNSetHighScore(string key, TMP_Text hscore) {
-        Social.LoadScores(GPGSIds.leaderboard_high_score, scores =>
+        Social.LoadScores(GPGSIds.leaderboard_high_score, (IScore[] scores) =>
             { 
                 if(scores.Length > 0)
                 {
@@ -54,5 +57,11 @@ public class GooglePlayGamesUtils : MonoBehaviour
                     Debug.Log("No scores");
                 }
             });
+    }
+
+    private void OnApplicationFocus(bool focusStatus) {
+        if(focusStatus) {
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
+        }
     }
 }

@@ -124,9 +124,6 @@ public class Level : MonoBehaviour
             index++;
         } else {
             nextCount += overCount + (int)Random.Range(0, additionalCount);
-            // if(duration + durationIncrementor <= minDuration) {
-            //     duration += durationIncrementor;
-            // }
             incAllLevels();
             if(!endless) {
                 displayLevel("Endless");

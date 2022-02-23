@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class FadeOutBGAudio : MonoBehaviour
 {
+    public float fadeTime = 1; // fade time in seconds
     AudioSource gameAudio;
 
     // Start is called before the first frame update
@@ -11,25 +12,25 @@ public class FadeOutBGAudio : MonoBehaviour
     {
         gameAudio = GameObject.FindGameObjectWithTag("BackgroundAudio").GetComponent<AudioSource> ();
         if(gameAudio == null) return;
-        FadeSound(-1);
+        FadeOutSound();
     }
 
-    public float fadeTime = 1; // fade time in seconds
-    public void FadeSound(int factor) { 
+    public void FadeOutSound() { 
         if(fadeTime == 0) { 
             gameAudio.volume = 0;
             return;
         }
-        StartCoroutine(_FadeSound(factor)); 
+        StartCoroutine(_FadeOutSound()); 
     }
     
-    IEnumerator _FadeSound(int factor) {
-        float t = fadeTime;
-        while (t > 0) {
+    IEnumerator _FadeOutSound() {
+        float startVolume = gameAudio.volume;
+        
+        while (gameAudio.volume > 0) {
+            gameAudio.volume -= startVolume * Time.unscaledDeltaTime / fadeTime;
             yield return null;
-            t+= factor * Time.unscaledDeltaTime;
-            gameAudio.volume = t/fadeTime;
         }
+        
         Destroy(GameObject.FindGameObjectWithTag("BackgroundAudio"));
         yield break;
     }

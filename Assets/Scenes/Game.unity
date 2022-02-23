@@ -8006,16 +8006,16 @@ MonoBehaviour:
   info2: {fileID: 1227412820}
   overCount: 10
   additionalCount: 3
-  duration: 3
+  duration: 2.9
   enemies:
   - enemy: {fileID: 3211106277613250290, guid: 9a99c16b6d576ee4bb5555ba07a347d1, type: 3}
     factor: 0.5
     minCount: 12
-    duration: 0.1
+    duration: 0
   - enemy: {fileID: 3211106277613250290, guid: d22aa50fcdade1748aa6ee79caeff628, type: 3}
     factor: 1
     minCount: 12
-    duration: 0.1
+    duration: 0
   - enemy: {fileID: 3211106277613250290, guid: c53551ccf2ca44e4fb0a991a814fb6e1, type: 3}
     factor: 1
     minCount: 12
@@ -8023,7 +8023,7 @@ MonoBehaviour:
   - enemy: {fileID: 3673314999589496005, guid: 526e866469569a145b67e2450469dfcf, type: 3}
     factor: 0.8
     minCount: 12
-    duration: 0.15
+    duration: 0.1
   - enemy: {fileID: 3673314999589496005, guid: da9221177060aad4ba14b474f2d1a028, type: 3}
     factor: 0.8
     minCount: 12
@@ -8031,23 +8031,23 @@ MonoBehaviour:
   - enemy: {fileID: 3673314999589496005, guid: 5f1a69a4ed78bc84f867df4ac925be21, type: 3}
     factor: 0.8
     minCount: 12
-    duration: 0.2
+    duration: 0.15
   - enemy: {fileID: 805946800632285191, guid: 73bef8740537a0c4c8fd1840de7bc53e, type: 3}
     factor: 0.6
     minCount: 12
-    duration: 0.2
+    duration: 0.25
   - enemy: {fileID: 805946800632285191, guid: 052a3f03d9837bc45917e763fa0fdbf8, type: 3}
     factor: 0.6
     minCount: 12
-    duration: 0.2
+    duration: 0.25
   - enemy: {fileID: 805946800632285191, guid: caae5f983e5fb184888a96c339309b34, type: 3}
     factor: 0.6
     minCount: 12
-    duration: 0.2
+    duration: 0.25
   - enemy: {fileID: 805946800632285191, guid: bb29230ca7d56234d8e30d3ae4d45dc0, type: 3}
     factor: 0.6
     minCount: 12
-    duration: 0.2
+    duration: 0.25
   preciousHeal: {fileID: 6841661715786235708, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
   killName:
   - double kill
@@ -16379,7 +16379,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5161550995610446343, guid: febae1c851289184fa70c09b44c24b9a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 44.68225
+      value: 44.68213
       objectReference: {fileID: 0}
     - target: {fileID: 5161550995610446343, guid: febae1c851289184fa70c09b44c24b9a, type: 3}
       propertyPath: m_AnchoredPosition.y

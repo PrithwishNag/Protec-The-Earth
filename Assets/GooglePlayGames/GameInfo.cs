@@ -36,9 +36,9 @@ namespace GooglePlayGames {
         private const string UnescapedWebClientId = "WEB_CLIENTID";
         private const string UnescapedNearbyServiceId = "NEARBY_SERVICE_ID";
 
-        public const string ApplicationId = "361573920129"; // Filled in automatically
+        public const string ApplicationId = "29555068149"; // Filled in automatically
         public const string IosClientId = "__IOS_CLIENTID__"; // Filled in automatically
-        public const string WebClientId = "361573920129-73k8db479juvlmg6s9r2b30siq0g3kcp.apps.googleusercontent.com"; // Filled in automatically
+        public const string WebClientId = "29555068149-j3bhmdugghmjbhqdla7lvlkpjg0fkose.apps.googleusercontent.com"; // Filled in automatically
         public const string NearbyConnectionServiceId = "";
 
         public static bool ApplicationIdInitialized() {

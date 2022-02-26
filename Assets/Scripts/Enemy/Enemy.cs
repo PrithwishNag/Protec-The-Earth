@@ -68,11 +68,8 @@ public class Enemy : MonoBehaviour
 
         if(selfDamaging) {
             if(go.CompareTag("Enemy")) {
-                if(!isDead) {
-                    isDead = true;
-                    go.GetComponent<Enemy> ().takeDamage(selfDamage);
-                    death();
-                }
+                go.GetComponent<Enemy> ().takeDamage(selfDamage);
+                death();
             }
         }
     }

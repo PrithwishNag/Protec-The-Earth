@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
-        Invoke("startGame", 1.2f);
+        // Invoke("startGame", 1.2f);
     }
 
     void Update() {

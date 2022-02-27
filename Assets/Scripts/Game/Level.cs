@@ -139,7 +139,7 @@ public class Level : MonoBehaviour
                 duration += enemies[index].duration;
             } else {
                 nextCount += overCount;
-                duration += 0.08f;
+                // duration += 0.08f;
             }
             bool active = false;
             for(int i = 0; i < increamentorSpaceshipsSpawnCount.Length; i++) {
@@ -200,6 +200,7 @@ public class Level : MonoBehaviour
                 randomize = false;
                 spaceshipsUnlocked++;
                 nextSpaceshipUnlockLevel = index + nextSpaceshipUnlockLevelInterval;
+                duration += 0.2f;
             }
             if(!randomize) {
                 r = spaceshipsUnlocked - 1;

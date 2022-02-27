@@ -427,18 +427,6 @@ MonoBehaviour:
           m_StringArgument: Exit
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 339328215}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: SetTrigger
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Exit
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!95 &26610144 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 2004863058162978269, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
@@ -1292,11 +1280,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!95 &339328215 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 2004863058162978269, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
-  m_PrefabInstance: {fileID: 987997649}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &394997677
 GameObject:
   m_ObjectHideFlags: 0
@@ -7876,7 +7859,7 @@ MonoBehaviour:
   info2: {fileID: 1227412820}
   overCount: 10
   endlessStartLevel: 15
-  duration: 2.3
+  duration: 2.7
   enemies:
   - enemy: {fileID: 3211106277613250290, guid: 9a99c16b6d576ee4bb5555ba07a347d1, type: 3}
     factor: 0.5
@@ -7907,7 +7890,7 @@ MonoBehaviour:
   - enemy: {fileID: 805946800632285191, guid: 052a3f03d9837bc45917e763fa0fdbf8, type: 3}
   - enemy: {fileID: 805946800632285191, guid: caae5f983e5fb184888a96c339309b34, type: 3}
   - enemy: {fileID: 805946800632285191, guid: bb29230ca7d56234d8e30d3ae4d45dc0, type: 3}
-  nextSpaceshipUnlockLevelInterval: 2
+  nextSpaceshipUnlockLevelInterval: 1
   nextSpaceshipUnlockLevel: 6
   increamentorSpaceshipsSpawnCount: 060000000b000000
   preciousHeal: {fileID: 6841661715786235708, guid: d0326a2a1507ae146aee9123d533ec47, type: 3}
@@ -8265,7 +8248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m1: {fileID: 89874486}
   m2: {fileID: 907011694}
-  duration: 0.2
+  duration: 0.3
 --- !u!1001 &1073428368
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9297,6 +9280,26 @@ PrefabInstance:
 
 '
       objectReference: {fileID: 0}
+    - target: {fileID: 2004863058412151015, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
+      propertyPath: m_fontColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004863058412151015, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.24313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004863058412151015, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.19607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004863058412151015, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.18431373
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004863058412151015, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4282266159
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a991840c5c07d8a4bbee4508e304242a, type: 3}
 --- !u!224 &1390642882 stripped
@@ -9334,7 +9337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m1: {fileID: 907011694}
   m2: {fileID: 89874486}
-  duration: 0.2
+  duration: 0.3
 --- !u!1 &1395260341
 GameObject:
   m_ObjectHideFlags: 0

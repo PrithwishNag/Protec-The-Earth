@@ -783,7 +783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m1: {fileID: 1125510893}
   m2: {fileID: 533061788}
-  duration: 0.2
+  duration: 0.3
 --- !u!1 &403278216
 GameObject:
   m_ObjectHideFlags: 0
@@ -2637,7 +2637,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m1: {fileID: 533061788}
   m2: {fileID: 1125510893}
-  duration: 0.2
+  duration: 0.3
 --- !u!1 &1439867015
 GameObject:
   m_ObjectHideFlags: 0

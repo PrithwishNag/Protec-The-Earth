@@ -4967,8 +4967,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ca776bf1d99d3e44b40612d0dc54dca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 1
-  maximumSpeed: 5
+  minimumSpeed: 1.5
+  maximumSpeed: 3
   speedIncreamentor: 0.25
   speedLimits: []
 --- !u!114 &2051580752469705864
@@ -4983,6 +4983,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b5ea5c2d54d9904da497b7e825aefc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  folloawbleTag: 1.5
-  rotationSpeed: 3.5
+  folloawbleTag: Player
+  rotationSpeed: 0
   point: 1

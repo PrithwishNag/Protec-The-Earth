@@ -53,7 +53,7 @@ public class Precious : MonoBehaviour
         bar.setHealth(this.health);
         checkCondition();
         ParticleSystem healPs = Instantiate(particlesOnHeal, transform.position, Quaternion.identity);
-        Destroy(healPs, 2f);
+        Destroy(healPs.gameObject, 2f);
     }
 
     private void checkCondition() {

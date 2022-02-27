@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4723417767101880033}
   - component: {fileID: 984149939045911676}
   - component: {fileID: -4432198743174012139}
+  - component: {fileID: -3417782459665562191}
   m_Layer: 0
   m_Name: TowardsMissile
   m_TagString: Enemy
@@ -4977,8 +4978,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c171e804a27cc1c4bb7b2cbaa1d3d602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minimumSpeed: 5
-  maximumSpeed: 8
+  minimumSpeed: 4
+  maximumSpeed: 7
   speedIncreamentor: 0.25
   speedLimits: []
 --- !u!114 &-4432198743174012139
@@ -4996,3 +4997,16 @@ MonoBehaviour:
   folloawbleTag: Player
   rotationSpeed: 0
   point: 0
+--- !u!114 &-3417782459665562191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211106277613250290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158a175b10a61d5408ebbb65882ed989, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bound: {x: -17, y: 0}

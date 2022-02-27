@@ -139,6 +139,7 @@ public class Level : MonoBehaviour
                 duration += enemies[index].duration;
             } else {
                 nextCount += overCount;
+                duration += 0.08f;
             }
             bool active = false;
             for(int i = 0; i < increamentorSpaceshipsSpawnCount.Length; i++) {
@@ -192,12 +193,21 @@ public class Level : MonoBehaviour
     }
 
     private void randomSpawnSpaceships() {
-        if(index >= nextSpaceshipUnlockLevel && spaceshipsUnlocked < spaceships.Length) {
-            spaceshipsUnlocked++;
-            nextSpaceshipUnlockLevel = index + nextSpaceshipUnlockLevelInterval;
+        int r = 0;
+        if(index >= nextSpaceshipUnlockLevel) {
+            bool randomize = true;
+            if(spaceshipsUnlocked < spaceships.Length) {
+                randomize = false;
+                spaceshipsUnlocked++;
+                nextSpaceshipUnlockLevel = index + nextSpaceshipUnlockLevelInterval;
+            }
+            if(!randomize) {
+                r = spaceshipsUnlocked - 1;
+            } else {
+                r = Random.Range(0, spaceshipsUnlocked);
+            }
         }
         if(spaceshipsUnlocked == 0) return;
-        int r = Random.Range(0, spaceshipsUnlocked);
         spawn.GetComponent<Spawn> ().spawn(spaceships[r].enemy);
     }
 }

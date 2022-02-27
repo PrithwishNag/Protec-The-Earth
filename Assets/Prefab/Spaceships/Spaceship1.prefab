@@ -4881,10 +4881,34 @@ MonoBehaviour:
         m_CallState: 2
   onResetLevel:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 805946800632285199}
+        m_TargetAssemblyTypeName: EnemyShoot, Assembly-CSharp
+        m_MethodName: ResetLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onIncLevel:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 805946800632285199}
+        m_TargetAssemblyTypeName: EnemyShoot, Assembly-CSharp
+        m_MethodName: IncreaseLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &-1245556250582046283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4981,7 +5005,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shootable: {fileID: 3211106277613250290, guid: 6f54fd30af4d96b45bfb516515f52ec9, type: 3}
   shootpoint: {fileID: 805946801147135793}
-  attackRate: 0.25
+  attackRate: 0.2
+  startAttackRate: 0.2
+  maxAttackRate: 0.25
   recoil: 1
 --- !u!114 &1681761169731242179
 MonoBehaviour:

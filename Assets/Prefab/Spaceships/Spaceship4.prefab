@@ -4982,7 +4982,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shootable: {fileID: 3211106277613250290, guid: 27f8009ce94d09b40ad6014e2b80bf9a, type: 3}
   shootpoint: {fileID: 805946801147135793}
-  attackRate: 0.5
+  attackRate: 0.3
+  startAttackRate: 0.3
+  maxAttackRate: 0.35
   recoil: 0
 --- !u!114 &1681761169731242179
 MonoBehaviour:

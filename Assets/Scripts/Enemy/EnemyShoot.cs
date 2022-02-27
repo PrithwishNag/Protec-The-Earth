@@ -7,6 +7,8 @@ public class EnemyShoot : MonoBehaviour
     public GameObject shootable;
     public Transform shootpoint;
     public float attackRate;
+    public float startAttackRate;
+    public float maxAttackRate;
     public bool recoil = false;
 
     private float nextShootTime;
@@ -42,5 +44,13 @@ public class EnemyShoot : MonoBehaviour
                 nextShootTime = Time.time + 1/attackRate;
             }
         }
+    }
+
+    public void IncreaseLevel() {
+        if(attackRate < maxAttackRate) attackRate += 0.01f;
+    }
+
+    public void ResetLevel() {
+        attackRate = startAttackRate;
     }
 }

@@ -11,24 +11,35 @@ public class EnemyStat {
     public float duration;
 }
 
+[System.Serializable]
+public class SpaceshipStat {
+    public GameObject enemy;
+}
+
 public class Level : MonoBehaviour
 {
     public GameObject spawn;
     public GameObject info1;
     public GameObject info2;
     public int overCount = 5;
-    public int additionalCount;
+    public int endlessStartLevel = 15;
     public float duration = 3f;
     public EnemyStat[] enemies;
+    public SpaceshipStat[] spaceships;
+    public int nextSpaceshipUnlockLevelInterval = 2;
+    public int nextSpaceshipUnlockLevel = 6;
+    public int[] increamentorSpaceshipsSpawnCount;
     public GameObject preciousHeal;
     public string[] killName;
     
-    private int index = 0;
-    private int count = 0;
+    private int index = 0; // Level
+    private int count = 0; // Count per level
     private int nextCount = 0;
     private float factors = 0;
     private bool endless = false;
     private int killCount = 0;
+    private int spaceshipsSpawnCount = 0;
+    private int spaceshipsUnlocked = 0;
     private Precious precious;
 
     // Start is called before the first frame update
@@ -82,7 +93,12 @@ public class Level : MonoBehaviour
             
             if(elapsed >= duration) {
                 if(count == nextCount) nextLevel(); 
-                randomSpawnEnemy();
+                if(spaceshipsSpawnCount > 0) {
+                    randomSpawnSpaceships();
+                    spaceshipsSpawnCount--;
+                } else {
+                    randomSpawnEnemy();
+                }
                 count++;
                 elapsed = 0f;
             } 
@@ -116,14 +132,28 @@ public class Level : MonoBehaviour
 
 
     private void nextLevel() {
-        if(index < enemies.Length) {
-            nextCount += enemies[index].minCount + (int)Random.Range(0, additionalCount);
-            factors += enemies[index].factor;
-            duration += enemies[index].duration;
+        if(index < endlessStartLevel) {
+            if(index < enemies.Length) {
+                nextCount += enemies[index].minCount; //+ (int)Random.Range(0, additionalCount);
+                factors += enemies[index].factor;
+                duration += enemies[index].duration;
+            } else {
+                nextCount += overCount;
+            }
+            bool active = false;
+            for(int i = 0; i < increamentorSpaceshipsSpawnCount.Length; i++) {
+                if(index < increamentorSpaceshipsSpawnCount[i]) { 
+                    spaceshipsSpawnCount = i;
+                    active = true;
+                    break;
+                }
+            }
+            if(!active) spaceshipsSpawnCount = increamentorSpaceshipsSpawnCount.Length;
             displayLevel("Level " + (index+1));
             index++;
         } else {
-            nextCount += overCount + (int)Random.Range(0, additionalCount);
+            nextCount += overCount; //+ (int)Random.Range(0, additionalCount);
+            spaceshipsSpawnCount = Random.Range(0, 3);
             incAllLevels();
             if(!endless) {
                 displayLevel("Endless");
@@ -159,5 +189,15 @@ public class Level : MonoBehaviour
                 break;
             }
         }
+    }
+
+    private void randomSpawnSpaceships() {
+        if(index >= nextSpaceshipUnlockLevel && spaceshipsUnlocked < spaceships.Length) {
+            spaceshipsUnlocked++;
+            nextSpaceshipUnlockLevel = index + nextSpaceshipUnlockLevelInterval;
+        }
+        if(spaceshipsUnlocked == 0) return;
+        int r = Random.Range(0, spaceshipsUnlocked);
+        spawn.GetComponent<Spawn> ().spawn(spaceships[r].enemy);
     }
 }

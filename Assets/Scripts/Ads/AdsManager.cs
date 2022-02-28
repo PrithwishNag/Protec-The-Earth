@@ -8,6 +8,7 @@ public class AdsManager : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLis
     [SerializeField] string _androidAdUnitId = "Interstitial_Android";
     [SerializeField] string _iOsAdUnitId = "Interstitial_iOS";
     string _adUnitId;
+    bool isAdLoaded = false;
  
     void Awake()
     {
@@ -15,16 +16,14 @@ public class AdsManager : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLis
         _adUnitId = (Application.platform == RuntimePlatform.IPhonePlayer)
             ? _iOsAdUnitId
             : _androidAdUnitId;
-    }
- 
-    void Start() {
         LoadAd();
     }
-
+ 
     // Load content to the Ad Unit:
     public void LoadAd()
     {
         // IMPORTANT! Only load content AFTER initialization (in this example, initialization is handled in a different script).
+        if(!Advertisement.isInitialized) return;
         Debug.Log("Loading Ad: " + _adUnitId);
         Advertisement.Load(_adUnitId, this);
     }
@@ -33,7 +32,15 @@ public class AdsManager : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLis
     public void ShowAd()
     {
         // Note that if the ad content wasn't previously loaded, this method will fail
+        if(!Advertisement.isInitialized) return;
         Debug.Log("Showing Ad: " + _adUnitId);
+        StartCoroutine(waitForAdToLoad());
+    }
+
+    private IEnumerator waitForAdToLoad() {
+        while(!isAdLoaded) {
+            yield return null;
+        }
         Advertisement.Show(_adUnitId, this);
     }
  
@@ -41,6 +48,7 @@ public class AdsManager : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLis
     public void OnUnityAdsAdLoaded(string adUnitId)
     {
         // Optionally execute code if the Ad Unit successfully loads content.
+        isAdLoaded = true;
     }
  
     public void OnUnityAdsFailedToLoad(string adUnitId, UnityAdsLoadError error, string message)

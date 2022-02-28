@@ -7840,7 +7840,6 @@ GameObject:
   - component: {fileID: 889962454}
   - component: {fileID: 889962453}
   - component: {fileID: 889962455}
-  - component: {fileID: 889962458}
   - component: {fileID: 889962457}
   - component: {fileID: 889962456}
   m_Layer: 0
@@ -7963,12 +7962,16 @@ MonoBehaviour:
   - enemy: {fileID: 3673314999589496005, guid: 5f1a69a4ed78bc84f867df4ac925be21, type: 3}
     factor: 0.8
     minCount: 15
-    duration: 0.25
+    duration: 0.2
   spaceships:
   - enemy: {fileID: 805946800632285191, guid: 73bef8740537a0c4c8fd1840de7bc53e, type: 3}
+    duration: 0.2
   - enemy: {fileID: 805946800632285191, guid: 052a3f03d9837bc45917e763fa0fdbf8, type: 3}
+    duration: 0.2
   - enemy: {fileID: 805946800632285191, guid: caae5f983e5fb184888a96c339309b34, type: 3}
+    duration: 0.2
   - enemy: {fileID: 805946800632285191, guid: bb29230ca7d56234d8e30d3ae4d45dc0, type: 3}
+    duration: 0.3
   nextSpaceshipUnlockLevelInterval: 1
   nextSpaceshipUnlockLevel: 6
   increamentorSpaceshipsSpawnCount: 060000000b000000
@@ -7981,6 +7984,7 @@ MonoBehaviour:
   - 'unstopable '
   - insanity
   - godlike
+  index: 0
 --- !u!95 &889962456
 Animator:
   serializedVersion: 3
@@ -8014,21 +8018,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _androidAdUnitId: Interstitial_Android
   _iOsAdUnitId: Interstitial_iOS
---- !u!114 &889962458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 889962452}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5208ef09f20f95408ba0db207f3079b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _androidGameId: 4622951
-  _iOSGameId: 4622950
-  _testMode: 0
 --- !u!1 &907011694
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ public class SdkAdsInitiatization : MonoBehaviour, IUnityAdsInitializationListen
     void Awake()
     {
         InitializeAds();
+        DontDestroyOnLoad(this.gameObject); // Optional
     }
  
     public void InitializeAds()

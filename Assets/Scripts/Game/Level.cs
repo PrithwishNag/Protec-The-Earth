@@ -14,6 +14,7 @@ public class EnemyStat {
 [System.Serializable]
 public class SpaceshipStat {
     public GameObject enemy;
+    public float duration;
 }
 
 public class Level : MonoBehaviour
@@ -31,8 +32,8 @@ public class Level : MonoBehaviour
     public int[] increamentorSpaceshipsSpawnCount;
     public GameObject preciousHeal;
     public string[] killName;
+    public int index = 0; // Level
     
-    private int index = 0; // Level
     private int count = 0; // Count per level
     private int nextCount = 0;
     private float factors = 0;
@@ -197,10 +198,11 @@ public class Level : MonoBehaviour
         if(index >= nextSpaceshipUnlockLevel) {
             bool randomize = true;
             if(spaceshipsUnlocked < spaceships.Length) {
+                Debug.Log("unlocked");
                 randomize = false;
                 spaceshipsUnlocked++;
                 nextSpaceshipUnlockLevel = index + nextSpaceshipUnlockLevelInterval;
-                duration += 0.2f;
+                duration += spaceships[spaceshipsUnlocked - 1].duration;
             }
             if(!randomize) {
                 r = spaceshipsUnlocked - 1;

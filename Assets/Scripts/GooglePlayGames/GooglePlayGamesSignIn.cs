@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
@@ -24,6 +25,7 @@ public class GooglePlayGamesSignIn : MonoBehaviour {
             if (success == true)
             {
                 Debug.Log("Logged in to Google Play Games Services");
+                GooglePlayGamesUtils.CompareNSetHighScore();
             }
             else
             {
